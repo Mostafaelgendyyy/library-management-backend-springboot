@@ -1,0 +1,27 @@
+package com.example.librarysystem.entity;
+
+public enum ActivityType {
+    LOGIN,
+    LOGOUT,
+    CREATE_BOOK,
+    UPDATE_BOOK,
+    DELETE_BOOK,
+    CREATE_MEMBER,
+    UPDATE_MEMBER,
+    DELETE_MEMBER,
+    CREATE_USER,
+    UPDATE_USER,
+    DELETE_USER,
+    BORROW_BOOK,
+    RETURN_BOOK,
+    PAY_FINE,
+    SEARCH_BOOKS,
+    SEARCH_MEMBERS,
+    SEARCH_USERS,
+    VIEW_REPORTS,
+    SYSTEM_ACCESS,
+    UNAUTHORIZED_ACCESS,
+    PASSWORD_CHANGE,
+    ACCOUNT_LOCKED,
+    ACCOUNT_UNLOCKED
+}

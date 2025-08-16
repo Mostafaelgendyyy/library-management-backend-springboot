@@ -1,0 +1,940 @@
+{
+	"info": {
+		"_postman_id": "library-management-system-api",
+		"name": "Library Management System API",
+		"description": "Complete API collection for the Library Management System with authentication, book management, member operations, borrowing transactions, and user activities. All endpoints include proper request bodies with all required fields.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "library-system"
+	},
+	"item": [
+		{
+			"name": "🔓 Public Endpoints (No Auth Required)",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Check if the application is running"
+					},
+					"response": []
+				},
+				{
+					"name": "Register New User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"newuser\",\n  \"password\": \"password123\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"role\": \"STAFF\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user. Role can be STAFF or LIBRARIAN. ADMIN role is not allowed for public registration."
+					},
+					"response": []
+				},
+				{
+					"name": "User Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Authenticate user and get JWT token. Use the token in Authorization header for protected endpoints."
+					},
+					"response": []
+				},
+				{
+					"name": "📚 Books - Get All Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"books"
+							]
+						},
+						"description": "Get all books (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "📚 Books - Get Book by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"1"
+							]
+						},
+						"description": "Get book by ID (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "📚 Books - Get Book by ISBN",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/isbn/978-0743273565",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"isbn",
+								"978-0743273565"
+							]
+						},
+						"description": "Get book by ISBN (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "📚 Books - Get Available Books",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/available",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"available"
+							]
+						},
+						"description": "Get all available books (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "📚 Books - Search by Title",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/search/title?title=Harry Potter",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"search",
+								"title"
+							],
+							"query": [
+								{
+									"key": "title",
+									"value": "Harry Potter"
+								}
+							]
+						},
+						"description": "Search books by title (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "📚 Books - Search by Author",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/books/search/author?authorName=J.K. Rowling",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"books",
+								"search",
+								"author"
+							],
+							"query": [
+								{
+									"key": "authorName",
+									"value": "J.K. Rowling"
+								}
+							]
+						},
+						"description": "Search books by author (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "👥 Members - Get All Members",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/members",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"members"
+							]
+						},
+						"description": "Get all members (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "👥 Members - Get Member by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/members/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"members",
+								"1"
+							]
+						},
+						"description": "Get member by ID (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "👥 Members - Get Active Members",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/members/active",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"members",
+								"active"
+							]
+						},
+						"description": "Get all active members (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "📖 Borrowing - Get All Transactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/borrowing",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"borrowing"
+							]
+						},
+						"description": "Get all borrowing transactions (public endpoint)"
+					},
+					"response": []
+				},
+				{
+					"name": "📖 Borrowing - Get Overdue Transactions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/borrowing/overdue",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"borrowing",
+								"overdue"
+							]
+						},
+						"description": "Get all overdue borrowing transactions (public endpoint)"
+					},
+					"response": []
+				}
+			],
+			"description": "Public endpoints that don't require authentication"
+		},
+		{
+			"name": "🔒 Protected Endpoints (Require JWT Token)",
+			"item": [
+				{
+					"name": "Authentication",
+					"item": [
+						{
+							"name": "User Logout",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/auth/logout",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"auth",
+										"logout"
+									]
+								},
+								"description": "Logout user (requires valid JWT token)"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "👤 User Management (ADMIN Only)",
+					"item": [
+						{
+							"name": "Get All Users",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/users",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"users"
+									]
+								},
+								"description": "Get all users (ADMIN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get User by ID",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/users/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1"
+									]
+								},
+								"description": "Get user by ID (ADMIN or LIBRARIAN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Create User",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"newadmin\",\n  \"password\": \"admin123\",\n  \"firstName\": \"New\",\n  \"lastName\": \"Admin\",\n  \"email\": \"newadmin@library.com\",\n  \"role\": \"ADMIN\",\n  \"isActive\": true\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/users",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"users"
+									]
+								},
+								"description": "Create a new user (ADMIN role required). All fields are required."
+							},
+							"response": []
+						},
+						{
+							"name": "Update User",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"newpassword123\",\n  \"firstName\": \"Updated\",\n  \"lastName\": \"Admin\",\n  \"email\": \"updated@library.com\",\n  \"role\": \"ADMIN\",\n  \"isActive\": true\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/users/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1"
+									]
+								},
+								"description": "Update user by ID (ADMIN role required). All fields are required."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete User",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/users/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"users",
+										"1"
+									]
+								},
+								"description": "Delete user by ID (ADMIN role required)"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "📚 Book Management (ADMIN/LIBRARIAN)",
+					"item": [
+						{
+							"name": "Create Book",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"The Lord of the Rings\",\n  \"isbn\": \"978-0-618-00222-1\",\n  \"subtitle\": \"The Fellowship of the Ring\",\n  \"seriesName\": \"The Lord of the Rings\",\n  \"seriesNumber\": 1,\n  \"publicationYear\": 1954,\n  \"publicationDate\": \"1954-07-29\",\n  \"edition\": \"1st Edition\",\n  \"format\": \"Hardcover\",\n  \"binding\": \"Hardcover\",\n  \"dimensions\": \"6.1 x 9.2 inches\",\n  \"weight\": 423.0,\n  \"pages\": 423,\n  \"wordCount\": 187790,\n  \"readingLevel\": \"Adult\",\n  \"targetAudience\": \"Adults\",\n  \"summary\": \"The first volume in J.R.R. Tolkien's epic fantasy trilogy.\",\n  \"language\": \"English\",\n  \"originalLanguage\": \"English\",\n  \"publisherId\": 4,\n  \"totalCopies\": 5,\n  \"availableCopies\": 5,\n  \"bookStatus\": \"AVAILABLE\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/books",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"books"
+									]
+								},
+								"description": "Create a new book (ADMIN/LIBRARIAN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Book",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Updated Book Title\",\n  \"isbn\": \"978-0-7475-3269-9\",\n  \"summary\": \"Updated book summary\",\n  \"bookStatus\": \"AVAILABLE\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/books/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"books",
+										"1"
+									]
+								},
+								"description": "Update book by ID (ADMIN/LIBRARIAN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Book",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/books/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"books",
+										"1"
+									]
+								},
+								"description": "Delete book by ID (ADMIN/LIBRARIAN role required)"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "👥 Member Management (ADMIN/LIBRARIAN)",
+					"item": [
+						{
+							"name": "Create Member",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"memberId\": \"M011\",\n  \"firstName\": \"New\",\n  \"lastName\": \"Member\",\n  \"email\": \"new.member@email.com\",\n  \"phone\": \"+1-555-1111\",\n  \"address\": \"123 New St, Newtown, USA\",\n  \"dateOfBirth\": \"1990-01-01\",\n  \"membershipDate\": \"2024-01-01\",\n  \"membershipStatus\": \"ACTIVE\",\n  \"membershipType\": \"STANDARD\",\n  \"emergencyContactName\": \"Emergency Contact\",\n  \"emergencyContactPhone\": \"+1-555-1112\",\n  \"notes\": \"New member registration\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/members",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"members"
+									]
+								},
+								"description": "Create a new member (ADMIN/LIBRARIAN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Member",
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"firstName\": \"Updated\",\n  \"lastName\": \"Name\",\n  \"email\": \"updated@email.com\",\n  \"membershipStatus\": \"ACTIVE\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/members/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"members",
+										"1"
+									]
+								},
+								"description": "Update member by ID (ADMIN/LIBRARIAN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Member",
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/members/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"members",
+										"1"
+									]
+								},
+								"description": "Delete member by ID (ADMIN/LIBRARIAN role required)"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "📖 Borrowing Operations (ADMIN/LIBRARIAN/STAFF)",
+					"item": [
+						{
+							"name": "Borrow Book",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									},
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"memberId\": 1,\n  \"bookId\": 1,\n  \"borrowedByUserId\": 1,\n  \"dueDate\": \"2024-02-15\",\n  \"notes\": \"Borrowing for research\"\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/borrowing/borrow",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"borrowing",
+										"borrow"
+									]
+								},
+								"description": "Borrow a book (ADMIN/LIBRARIAN/STAFF role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Return Book",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/borrowing/return/1?returnedToUserId=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"borrowing",
+										"return",
+										"1"
+									],
+									"query": [
+										{
+											"key": "returnedToUserId",
+											"value": "1",
+											"description": "ID of the user who is processing the return"
+										}
+									]
+								},
+								"description": "Return a borrowed book by transaction ID. The returnedToUserId parameter specifies which staff member is processing the return. (ADMIN/LIBRARIAN/STAFF role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Pay Fine",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/borrowing/pay-fine/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"borrowing",
+										"pay-fine",
+										"1"
+									]
+								},
+								"description": "Mark fine as paid for a specific borrowing transaction by transaction ID. This updates the fine status to PAID. (ADMIN/LIBRARIAN role required)"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "📊 User Activities (ADMIN Only)",
+					"item": [
+						{
+							"name": "Get All Activities",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/activities",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"activities"
+									]
+								},
+								"description": "Get all user activities (ADMIN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Activities by User",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/activities/user/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"activities",
+										"user",
+										"1"
+									]
+								},
+								"description": "Get activities for a specific user (ADMIN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Activities by Type",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/activities/type/LOGIN",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"activities",
+										"type",
+										"LOGIN"
+									]
+								},
+								"description": "Get activities by type (ADMIN role required)"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Activities by Date Range",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/activities/date-range?startDate=2024-01-01T00:00:00&endDate=2024-01-31T23:59:59",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"activities",
+										"date-range"
+									],
+									"query": [
+										{
+											"key": "startDate",
+											"value": "2024-01-01T00:00:00"
+										},
+										{
+											"key": "endDate",
+											"value": "2024-01-31T23:59:59"
+										}
+									]
+								},
+								"description": "Get activities within a date range (ADMIN role required)"
+							},
+							"response": []
+						}
+					]
+				}
+			],
+			"description": "Protected endpoints that require valid JWT token in Authorization header"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "authToken",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
